@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#214f43">
+<title>Warung Pintar Digital — IPAS Kelas IV</title>
+<style>
+:root{--g:#214f43;--g2:#36765f;--mint:#eaf4ed;--cream:#fff7e6;--gold:#f1c75b;--coral:#df805c;--ink:#26352e;--muted:#66766d;--line:#dce8df;--white:#fff;--shadow:0 12px 30px #214f4312}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f3;color:var(--ink);font:16px/1.6 "Trebuchet MS",Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+header{background:var(--g);color:white;padding:12px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.logo{font-weight:1000;letter-spacing:.4px}.logo span{color:var(--gold)}header small{opacity:.85}
+main{max-width:1120px;margin:auto;padding:22px 18px 55px}
+.hero{background:linear-gradient(120deg,#214f43,#438568);border-radius:25px;padding:32px;color:white;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:15px;box-shadow:var(--shadow)}
+.kicker{font-size:.78rem;color:#ffe7a6;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;margin:9px 0}
+.hero p{max-width:600px;color:#e7f2eb}.art{text-align:center;font-size:clamp(6rem,14vw,10rem);filter:drop-shadow(0 7px 2px #183a31)}
+.namebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.namebar input{padding:11px 13px;border:0;border-radius:12px;min-width:210px}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:900}.gold{background:var(--gold);color:#49391b}.green{background:var(--g);color:white}.light{background:white;color:var(--g);border:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:20px 0}
+.tab{background:white;border:1px solid var(--line);border-radius:13px;padding:11px 6px;color:var(--g);font-weight:900}.tab.active{background:var(--g);color:white}
+.panel{display:none}.panel.active{display:block}
+.heading{margin:23px 0 13px}.heading h2{margin:0;color:var(--g);font-size:1.7rem}.heading p{margin:2px 0;color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card h3{margin:3px 0 7px;color:var(--g)}.emoji{font-size:2.1rem}
+.tag{display:inline-block;background:var(--mint);color:var(--g);border-radius:30px;padding:3px 10px;font-size:.75rem;font-weight:900}
+.note{background:var(--cream);border-left:5px solid var(--gold);padding:13px 16px;border-radius:11px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.94rem}th,td{padding:10px;border:1px solid var(--line);text-align:left}th{background:var(--mint);color:var(--g)}
+.shop{display:grid;grid-template-columns:1fr 300px;gap:14px}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.product{text-align:center;border:1px solid var(--line);border-radius:15px;background:white;padding:13px}.product .emoji{font-size:2.5rem}.product button{width:100%;background:var(--mint);color:var(--g);border:0;border-radius:9px;padding:8px;font-weight:900}
+.cart{background:var(--cream);border:1px solid #f0e4c8;border-radius:17px;padding:16px;height:max-content;position:sticky;top:80px}
+.cartrow{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #dfd3b8;padding:5px 0;font-size:.9rem}
+.money{font-size:1.8rem;font-weight:1000;color:var(--g)}
+.choice{display:block;width:100%;text-align:left;padding:11px 13px;background:white;border:1px solid var(--line);border-radius:11px;margin:7px 0}
+.choice:hover{background:var(--mint);border-color:var(--g)}.choice.correct{background:#e6f5e9;border-color:#38865d}.choice.wrong{background:#fff0ec;border-color:#d76d57}
+.question{background:white;border:1px solid var(--line);padding:16px;border-radius:15px;margin:12px 0}
+.feedback{background:var(--mint);padding:12px;border-radius:11px;margin-top:10px}
+.progress{height:8px;background:#e4ece6;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--coral);width:0}
+textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;margin:6px 0 12px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+@media(max-width:760px){header{position:static}.hero{grid-template-columns:1fr;padding:24px}.art{font-size:6rem}.tabs{grid-template-columns:repeat(3,1fr)}.shop{grid-template-columns:1fr}.cart{position:static}.products{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+@media(max-width:430px){.tabs{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="logo">🏪 WARUNG <span>PINTAR DIGITAL</span></div><small>IPAS • Kelas IV / Fase B</small></header>
+<main>
+<section class="hero">
+ <div><div class="kicker">Belajar dari kehidupan sehari-hari</div><h1>Warung di<br>Dekat Rumahku!</h1>
+ <p>Jelajahi kegiatan ekonomi di lingkungan sekitar. Amati kebutuhan warga, pahami peran penjual dan pembeli, hitung transaksi, lalu tentukan pilihan belanja secara bertanggung jawab.</p>
+ <div class="namebar"><input id="student" placeholder="Nama peserta didik" aria-label="Nama peserta didik"><button class="btn gold" onclick="begin()">Mulai belajar →</button></div></div>
+ <div class="art">🏪🛒</div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-id="materi" onclick="show('materi')">📚 Materi</button>
+ <button class="tab" data-id="ekonomi" onclick="show('ekonomi')">📊 Kegiatan Ekonomi</button>
+ <button class="tab" data-id="belanja" onclick="show('belanja')">🛒 Simulasi</button>
+ <button class="tab" data-id="interaksi" onclick="show('interaksi')">💬 Interaksi</button>
+ <button class="tab" data-id="kuis" onclick="show('kuis')">⭐ Evaluasi</button>
+ <button class="tab" data-id="refleksi" onclick="show('refleksi')">🌱 Refleksi</button>
+</nav>
+
+<section id="materi" class="panel active">
+ <div class="heading"><h2>📚 Ayo memahami warung di lingkungan kita</h2><p>Baca materi, amati contoh, dan hubungkan dengan pengalamanmu.</p></div>
+ <div class="grid2">
+  <article class="card"><div class="emoji">🏪</div><h3>1. Warung dan lingkungan sekitar</h3><p>Warung merupakan salah satu bentuk usaha perdagangan yang menyediakan barang untuk memenuhi kebutuhan masyarakat. Keberadaan warung dapat memudahkan warga memperoleh barang tanpa harus pergi jauh.</p><p>Contoh barang yang dijual antara lain bahan makanan, minuman, alat kebersihan, dan alat tulis. Barang yang dijual dapat berbeda sesuai kebutuhan warga di sekitar warung.</p></article>
+  <article class="card"><div class="emoji">🧑‍🌾 🧑‍🍳 🧒</div><h3>2. Pelaku kegiatan ekonomi</h3><p><b>Produsen</b> menghasilkan barang. <b>Distributor</b> menyalurkan barang dari produsen ke penjual. <b>Konsumen</b> menggunakan atau membeli barang untuk memenuhi kebutuhan.</p><p>Dalam kegiatan di warung, pemilik warung umumnya berperan sebagai penjual sekaligus pihak yang menyediakan barang bagi konsumen.</p></article>
+  <article class="card"><div class="emoji">💵</div><h3>3. Uang, harga, dan transaksi</h3><p>Uang digunakan sebagai alat tukar. Harga menunjukkan nilai uang yang harus dibayarkan untuk memperoleh barang. Transaksi jual beli terjadi ketika penjual dan pembeli menyepakati barang dan pembayaran.</p><p>Pembeli perlu memeriksa jumlah barang, menghitung total harga, membayar, dan memeriksa uang kembalian.</p></article>
+  <article class="card"><div class="emoji">🧠</div><h3>4. Kebutuhan, keinginan, dan prioritas</h3><p><b>Kebutuhan</b> adalah sesuatu yang diperlukan untuk kehidupan atau kegiatan. <b>Keinginan</b> adalah sesuatu yang ingin dimiliki, tetapi pemenuhannya dapat ditunda.</p><p>Prioritas adalah urutan hal yang perlu didahulukan. Saat uang terbatas, pertimbangkan manfaat barang, kebutuhan, dan anggaran yang tersedia.</p></article>
+  <article class="card"><div class="emoji">🤝</div><h3>5. Interaksi dan aturan bersama</h3><p>Jual beli melibatkan komunikasi dan kerja sama. Penjual menjelaskan barang dan harga. Pembeli bertanya, memilih, dan membayar. Keduanya perlu jujur, sopan, dan saling menghargai.</p><p>Antre, tidak mengambil barang tanpa izin, serta membayar sesuai kesepakatan merupakan contoh perilaku bertanggung jawab.</p></article>
+  <article class="card"><div class="emoji">🌍</div><h3>6. Warung dan kehidupan masyarakat</h3><p>Warung berkaitan dengan kondisi lingkungan. Letak warung, jenis barang yang dijual, dan jumlah pembeli dapat dipengaruhi kebutuhan warga serta kemudahan akses.</p><p>Warung juga menjadi tempat bertemunya warga sehingga terjadi interaksi sosial. Kegiatan ekonomi dan sosial saling berhubungan dalam kehidupan sehari-hari.</p></article>
+ </div>
+ <div class="note"><b>Ingat!</b> Tidak semua barang yang dijual di warung merupakan kebutuhan setiap orang. Kita perlu melihat keadaan dan kebutuhan masing-masing, bukan sekadar mengikuti keinginan.</div>
+</section>
+
+<section id="ekonomi" class="panel">
+ <div class="heading"><h2>📊 Mengamati kegiatan ekonomi</h2><p>Pelajari alur barang sebelum sampai ke tangan pembeli.</p></div>
+ <div class="card">
+  <h3>Bagaimana barang sampai ke warung?</h3>
+  <table><tr><th>Pelaku</th><th>Peran</th><th>Contoh</th></tr>
+  <tr><td>Produsen</td><td>Menghasilkan barang</td><td>Pabrik membuat sabun atau petani menghasilkan beras.</td></tr>
+  <tr><td>Distributor</td><td>Menyalurkan barang</td><td>Agen atau pemasok mengirim barang ke warung.</td></tr>
+  <tr><td>Pedagang/penjual</td><td>Menjual barang kepada konsumen</td><td>Pemilik warung menawarkan barang dan melayani pembeli.</td></tr>
+  <tr><td>Konsumen</td><td>Menggunakan barang untuk memenuhi kebutuhan</td><td>Warga membeli sabun atau makanan.</td></tr></table>
+  <div class="note">Alur sederhana: <b>Produsen → Distributor → Warung/Penjual → Konsumen</b>. Dalam kenyataan, jalur distribusi dapat berbeda-beda.</div>
+ </div>
+ <div class="grid2" style="margin-top:13px">
+  <div class="card"><h3>📌 Contoh masalah</h3><p>Warung Bu Sari kehabisan telur karena pemasok belum datang. Beberapa warga ingin membeli telur untuk memasak.</p><p><b>Pertanyaan:</b> Apa dampaknya bagi pembeli? Apa yang dapat dilakukan pemilik warung?</p></div>
+  <div class="card"><h3>🔎 Ayo analisis</h3><p>Jika harga suatu barang naik, pembeli mungkin perlu membandingkan harga, mengurangi jumlah pembelian, atau memilih barang pengganti yang sesuai.</p><p><b>Pertanyaan:</b> Mengapa pembeli perlu membandingkan manfaat dan harga sebelum membeli?</p></div>
+ </div>
+</section>
+
+<section id="belanja" class="panel">
+ <div class="heading"><h2>🛒 Misi: Kelola uang Rp20.000</h2><p>Kamu mendapat anggaran Rp20.000. Susun belanjaan berdasarkan kebutuhan dan hitung kembaliannya.</p></div>
+ <div class="shop">
+  <div class="products" id="products"></div>
+  <aside class="cart"><h3>🧺 Keranjang belanja</h3><p class="muted">Anggaran tersedia</p><div class="money">Rp20.000</div><div id="cartItems"><p class="muted">Belum ada barang dipilih.</p></div><hr>
+   <div class="cartrow"><b>Total belanja</b><b id="total">Rp0</b></div><div class="cartrow"><b>Sisa uang</b><b id="remaining">Rp20.000</b></div>
+   <button class="btn green" style="width:100%;margin-top:12px" onclick="finishShop()">Periksa pilihan</button>
+   <button class="btn light" style="width:100%;margin-top:8px" onclick="resetShop()">Ulangi belanja</button><div id="shopMsg"></div>
+  </aside>
+ </div>
+ <div class="note"><b>Tugas analisis:</b> Setelah memilih barang, tuliskan alasan mengapa barang tersebut menjadi prioritas. Apakah semua barang yang kamu pilih termasuk kebutuhan? Jelaskan.</div>
+ <label for="reason"><b>Alasan pilihan belanjaku:</b></label><textarea id="reason" rows="3" placeholder="Saya memilih barang tersebut karena..."></textarea>
+</section>
+
+<section id="interaksi" class="panel">
+ <div class="heading"><h2>💬 Interaksi sosial di warung</h2><p>Perhatikan contoh komunikasi yang santun dan bertanggung jawab.</p></div>
+ <div class="grid2">
+  <div class="card"><h3>🧒 Pembeli</h3><p>“Selamat sore, Bu. Apakah masih ada buku tulis?”</p><p>“Berapa harga satu buku tulis?”</p><p>“Saya membeli dua. Ini uangnya, Bu. Terima kasih.”</p></div>
+  <div class="card"><h3>🧑‍🍳 Penjual</h3><p>“Selamat sore. Masih ada, silakan.”</p><p>“Harganya Rp4.000 per buku.”</p><p>“Totalnya Rp8.000. Terima kasih sudah berbelanja.”</p></div>
+ </div>
+ <div class="card" style="margin-top:13px"><h3>🧩 Pilih tindakan yang tepat</h3><p>Kamu melihat teman menyerobot antrean. Apa tindakan yang paling tepat?</p>
+  <button class="choice" onclick="interaction(this,false)">Membiarkannya karena ingin cepat selesai.</button>
+  <button class="choice" onclick="interaction(this,true)">Mengingatkan dengan sopan agar menunggu giliran.</button>
+  <button class="choice" onclick="interaction(this,false)">Ikut menyerobot agar tidak tertinggal.</button><div id="interactionMsg"></div>
+ </div>
+</section>
+
+<section id="kuis" class="panel">
+ <div class="heading"><h2>⭐ Evaluasi pemahaman</h2><p>Baca soal dengan teliti. Pilih jawaban yang paling tepat.</p></div>
+ <div class="progress"><span id="bar"></span></div><div id="quiz"></div>
+ <button class="btn gold" onclick="grade()">Periksa jawaban</button><div id="score"></div>
+</section>
+
+<section id="refleksi" class="panel">
+ <div class="heading"><h2>🌱 Refleksi pembelajaran</h2><p>Gunakan pertanyaan berikut untuk memikirkan pengalaman belajarmu.</p></div>
+ <div class="card">
+  <label><b>1. Apa hubungan warung dengan kegiatan ekonomi masyarakat?</b></label><textarea id="r1" rows="2" placeholder="Tuliskan pendapatmu..."></textarea>
+  <label><b>2. Bagaimana cara menentukan prioritas saat uang terbatas?</b></label><textarea id="r2" rows="2" placeholder="Tuliskan pendapatmu..."></textarea>
+  <label><b>3. Sikap apa yang akan kamu terapkan ketika berbelanja?</b></label><textarea id="r3" rows="2" placeholder="Tuliskan pendapatmu..."></textarea>
+  <button class="btn green" onclick="saveReflection()">Simpan refleksi</button><div id="reflectionMsg"></div>
+ </div>
+</section>
+<footer>Warung Pintar Digital • Media pembelajaran IPAS Kelas IV / Fase B<br>Belajar memahami lingkungan, berpikir bijak, dan menghargai sesama. 🌼</footer>
+</main>
+<script>
+const money=n=>'Rp'+n.toLocaleString('id-ID');
+function show(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.id===id));window.scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'})}
+function begin(){let n=document.getElementById('student').value.trim();alert(n?'Selamat belajar, '+n+'!':'Selamat belajar!');show('materi')}
+const products=[['Beras 1 kg',14000,'🍚'],['Telur 2 butir',5000,'🥚'],['Pensil',3000,'✏️'],['Roti',4000,'🍞'],['Susu',6000,'🥛'],['Permen',2000,'🍬'],['Sabun',5000,'🧼'],['Air mineral',3000,'💧']];
+let cart={};const budget=20000;
+function total(){return products.reduce((s,p,i)=>s+p[1]*(cart[i]||0),0)}
+function renderProducts(){document.getElementById('products').innerHTML=products.map((p,i)=>`<div class="product"><div class="emoji">${p[2]}</div><b>${p[0]}</b><div style="color:#d67b51;font-weight:900">${money(p[1])}</div><button onclick="add(${i})">+ Tambahkan</button></div>`).join('')}
+function add(i){if(total()+products[i][1]>budget){document.getElementById('shopMsg').innerHTML='<div class="feedback">Anggaran tidak cukup. Coba atur kembali pilihanmu.</div>';return}cart[i]=(cart[i]||0)+1;renderCart()}
+function renderCart(){let chosen=products.map((p,i)=>({...p,i})).filter(p=>cart[p.i]);document.getElementById('cartItems').innerHTML=chosen.length?chosen.map(p=>`<div class="cartrow"><span>${p[2]} ${p[0]} × ${cart[p.i]}</span><b>${money(p[1]*cart[p.i])}</b></div>`).join(''):'<p class="muted">Belum ada barang dipilih.</p>';document.getElementById('total').textContent=money(total());document.getElementById('remaining').textContent=money(budget-total())}
+function finishShop(){let t=total();document.getElementById('shopMsg').innerHTML=t?`<div class="feedback">Total belanja ${money(t)}. Sisa anggaran ${money(budget-t)}. Sekarang jelaskan alasan pilihanmu pada kolom di bawah.</div>`:'<div class="feedback">Pilih barang terlebih dahulu.</div>'}
+function resetShop(){cart={};renderCart();document.getElementById('shopMsg').innerHTML='';document.getElementById('reason').value=''}
+function interaction(btn,ok){document.querySelectorAll('#interaksi .choice').forEach(x=>x.classList.remove('correct','wrong'));btn.classList.add(ok?'correct':'wrong');document.getElementById('interactionMsg').innerHTML=`<div class="feedback">${ok?'Tepat! Mengingatkan dengan santun membantu menjaga ketertiban dan menghargai hak orang lain.':'Coba pikirkan tindakan yang menjaga ketertiban dan tetap menghormati teman.'}</div>`}
+const qs=[
+ ['Warung Bu Rina membeli barang dari pemasok untuk dijual kembali. Pemasok berperan sebagai...', ['Konsumen','Penyalur/distributor','Pembeli akhir'],1,'Distributor menyalurkan barang dari produsen atau pemasok ke pedagang.'],
+ ['Rani memiliki uang Rp15.000. Ia perlu membeli buku tulis Rp6.000 dan pensil Rp3.000. Berapa sisa uangnya?', ['Rp3.000','Rp6.000','Rp9.000'],1,'Total belanja Rp9.000, sehingga sisa uang Rp6.000.'],
+ ['Ketika uang terbatas, keputusan paling bijak adalah...', ['Mendahulukan kebutuhan','Membeli barang paling mahal','Menghabiskan semua uang'],0,'Prioritas membantu kita menggunakan uang sesuai kebutuhan dan anggaran.'],
+ ['Mengapa penjual dan pembeli perlu berkomunikasi dengan jujur?', ['Agar transaksi berjalan jelas dan saling percaya','Agar pembeli selalu membeli banyak','Agar harga tidak perlu disebutkan'],0,'Kejujuran membantu kedua pihak memahami barang, harga, dan pembayaran.'],
+ ['Jika warung jauh dari permukiman, hal yang mungkin dirasakan warga adalah...', ['Akses memperoleh barang menjadi lebih sulit','Semua barang menjadi gratis','Tidak ada kegiatan ekonomi'],0,'Lokasi memengaruhi kemudahan warga menjangkau warung.'],
+ ['Urutan kegiatan yang paling tepat adalah...', ['Konsumen–produsen–distributor','Produsen–distributor–pedagang–konsumen','Pedagang–konsumen–produsen'],1,'Barang umumnya dihasilkan produsen, disalurkan distributor, dijual pedagang, lalu digunakan konsumen.']
+];
+function drawQuiz(){document.getElementById('quiz').innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}. ${q[0]}</b>${q[1].map((a,j)=>`<label class="choice"><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join('')}</div>`).join('')}
+function grade(){let score=0,answered=0,detail='';qs.forEach((q,i)=>{let s=document.querySelector(`input[name=q${i}]:checked`);if(s){answered++;if(+s.value===q[2])score++}detail+=`<p>${i+1}. ${s&&+s.value===q[2]?'✅ Benar.': '💡 '+q[3]}</p>`});document.getElementById('bar').style.width=(answered/qs.length*100)+'%';document.getElementById('score').innerHTML=answered<qs.length?`<div class="feedback">Kamu baru menjawab ${answered} dari ${qs.length} soal. Lengkapi semuanya.</div>`:`<div class="feedback"><h3>Nilai: ${Math.round(score/qs.length*100)}</h3>${score>=5?'Bagus! Pemahamanmu sudah kuat.':'Tetap semangat. Pelajari kembali materi dan coba lagi.'}${detail}</div>`}
+function saveReflection(){let vals=['r1','r2','r3'].map(id=>document.getElementById(id).value.trim());document.getElementById('reflectionMsg').innerHTML=vals.every(Boolean)?'<div class="feedback">Refleksi selesai ditulis. Terima kasih sudah belajar!</div>':'<div class="feedback">Lengkapi ketiga jawaban terlebih dahulu.</div>'}
+renderProducts();renderCart();drawQuiz();
+</script>
+</body>
+</html>
